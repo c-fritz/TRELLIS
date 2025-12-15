@@ -71,7 +71,7 @@ class TrellisImageTo3DPipeline(Pipeline):
         """
         Initialize the image conditioning model.
         """
-        dinov2_model = torch.hub.load('facebookresearch/dinov2', name, pretrained=True)
+        import os; cache_dir = os.path.join(torch.hub.get_dir(), 'facebookresearch_dinov2_main'); dinov2_model = torch.hub.load(cache_dir, name, pretrained=True, source='local') if os.path.exists(cache_dir) else torch.hub.load('facebookresearch/dinov2', name, pretrained=True)
         dinov2_model.eval()
         self.models['image_cond_model'] = dinov2_model
         transform = transforms.Compose([
